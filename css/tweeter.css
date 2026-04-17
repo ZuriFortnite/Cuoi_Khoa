@@ -1,0 +1,529 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #f0ebe3;
+  font-family: 'Patrick Hand', cursive;
+  color: #2b2b2b;
+}
+
+/* ══ 3-column layout ══ */
+.layout {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ══ LEFT SIDEBAR ══ */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 24px 16px 20px;
+  border-right: 3px dashed #c9b99a;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sidebar-logo {
+  font-family: 'Gaegu', cursive;
+  font-size: 34px;
+  font-weight: 700;
+  color: #e8503a;
+  text-shadow: 2px 2px 0px #f5c7b8;
+  margin-bottom: 28px;
+  padding: 0 12px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 40px;
+  border: none;
+  background: none;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2b2b2b;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-btn:hover  { background: #e2d9cc; }
+.nav-btn.active { color: #e8503a; background: rgba(232,80,58,.08); }
+
+.nav-icon  { font-size: 24px; flex-shrink: 0; }
+.nav-label { font-size: 20px; }
+
+/* sidebar bottom user card */
+.sidebar-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid #d9cebb;
+  background: #fff8f2;
+  margin-top: 12px;
+}
+
+.sidebar-user-info { flex: 1; overflow: hidden; }
+
+.me-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Gaegu', cursive;
+  color: white; font-size: 19px; font-weight: 700;
+  flex-shrink: 0;
+  border: 2px solid #2b2b2b;
+}
+
+.me-name {
+  font-family: 'Gaegu', cursive;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.me-handle {
+  font-size: 13px;
+  color: #8a7e6e;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.logout-btn {
+  background: none;
+  border: 2px solid #c9b99a;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: #8a7e6e;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover { border-color: #e8503a; color: #e8503a; background: #fff0ee; }
+
+/* ══ CENTER FEED ══ */
+.page {
+  flex: 1;
+  min-height: 100vh;
+  border-right: 3px dashed #c9b99a;
+  min-width: 0;
+}
+
+/* header */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 2px solid #d9cebb;
+  position: sticky;
+  top: 0;
+  background: rgba(240,235,227,.92);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.header-title {
+  font-family: 'Gaegu', cursive;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* compose box */
+.tweetbox {
+  padding: 18px 20px;
+  border-bottom: 5px solid #d9cebb;
+}
+
+.tweetbox-top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.tweetbox-avatar {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Gaegu', cursive;
+  color: white; font-size: 20px; font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tweetbox textarea {
+  flex: 1;
+  min-height: 80px;
+  border: none;
+  background: transparent;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 20px;
+  color: #2b2b2b;
+  outline: none;
+  resize: none;
+}
+
+.tweetbox textarea::placeholder { color: #b5a78e; }
+
+.tweetbox-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2d9cc;
+}
+
+.char-count      { font-size: 14px; color: #b5a78e; }
+.char-count.warn { color: #d97706; }
+.char-count.over { color: #e8503a; font-weight: bold; }
+
+.tweetbox button {
+  padding: 10px 28px;
+  border-radius: 25px;
+  border: 2px solid #2b2b2b;
+  background: #e8503a;
+  color: white;
+  font-family: 'Gaegu', cursive;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #2b2b2b;
+  transition: transform .1s, box-shadow .1s;
+}
+
+.tweetbox button:hover  { transform: translate(-1px,-1px); box-shadow: 4px 4px 0px #2b2b2b; }
+.tweetbox button:active { transform: translate(1px,1px);   box-shadow: 1px 1px 0px #2b2b2b; }
+
+/* explore */
+.explore-search {
+  padding: 16px 20px;
+  border-bottom: 2px solid #d9cebb;
+}
+
+.explore-search input {
+  width: 100%;
+  padding: 11px 18px;
+  border: 2px solid #c9b99a;
+  border-radius: 25px;
+  background: #fff8f2;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 18px;
+  color: #2b2b2b;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.explore-search input:focus       { border-color: #e8503a; }
+.explore-search input::placeholder { color: #b5a78e; }
+
+/* tweets */
+.tweet {
+  padding: 16px 20px;
+  border-bottom: 2px solid #e2d9cc;
+  display: flex;
+  gap: 14px;
+  animation: slideIn .2s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.tweet:hover { background: #e8e1d6; }
+
+.avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Gaegu', cursive;
+  color: white; font-size: 22px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.name   { font-family: 'Gaegu', cursive; font-weight: 700; font-size: 18px; }
+.handle { color: #8a7e6e; font-size: 15px; }
+
+.tweettext {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 6px 0 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tweet-actions { display: flex; gap: 4px; }
+
+.likebtn {
+  background: none; border: none;
+  color: #8a7e6e; cursor: pointer;
+  font-family: 'Patrick Hand', cursive; font-size: 15px;
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 20px;
+  transition: all .15s;
+}
+.likebtn:hover { color: #e8503a; background: rgba(232,80,58,.1); }
+.likebtn.liked { color: #e8503a; }
+
+.commentbtn {
+  background: none; border: none;
+  color: #8a7e6e; cursor: pointer;
+  font-family: 'Patrick Hand', cursive; font-size: 15px;
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 20px;
+  transition: all .15s;
+}
+.commentbtn:hover { color: #3a7be8; background: rgba(58,123,232,.1); }
+
+.delbtn {
+  background: none; border: none;
+  color: #c9b99a; cursor: pointer;
+  font-family: 'Patrick Hand', cursive; font-size: 15px;
+  display: flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 20px;
+  transition: all .15s;
+}
+.delbtn:hover { color: #e8503a; background: rgba(232,80,58,.1); }
+
+/* comments */
+.comment-section {
+  margin-top: 10px;
+  border-top: 1px dashed #d9cebb;
+  padding-top: 10px;
+}
+
+.comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+
+.comment { display: flex; gap: 8px; align-items: flex-start; }
+
+.comment-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Gaegu', cursive;
+  color: white; font-size: 13px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.comment-body {
+  background: #ede7dc;
+  border-radius: 14px;
+  padding: 7px 13px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.comment-name {
+  font-family: 'Gaegu', cursive;
+  font-weight: 700; font-size: 15px; margin-right: 4px;
+}
+
+.no-comments { font-size: 14px; color: #b5a78e; padding: 4px 0; }
+
+.comment-compose { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+
+.comment-input {
+  flex: 1;
+  padding: 8px 14px;
+  border: 2px solid #c9b99a;
+  border-radius: 20px;
+  background: #fff8f2;
+  font-family: 'Patrick Hand', cursive; font-size: 15px;
+  color: #2b2b2b; outline: none;
+  transition: border-color .15s;
+}
+.comment-input:focus       { border-color: #e8503a; }
+.comment-input::placeholder { color: #b5a78e; }
+
+.comment-post-btn {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 2px solid #2b2b2b;
+  background: #e8503a; color: white;
+  font-family: 'Gaegu', cursive; font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #2b2b2b;
+  transition: transform .1s, box-shadow .1s;
+  white-space: nowrap;
+}
+.comment-post-btn:hover  { transform: translate(-1px,-1px); box-shadow: 3px 3px 0px #2b2b2b; }
+.comment-post-btn:active { transform: translate(1px,1px);   box-shadow: 1px 1px 0px #2b2b2b; }
+
+.empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #b5a78e;
+  font-size: 18px;
+}
+
+/* ══ RIGHT PANEL ══ */
+.right-panel {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ad card */
+.ad-card {
+  background: #fff8f2;
+  border: 2px solid #d9cebb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0px #d9cebb;
+}
+
+.ad-label {
+  font-size: 11px;
+  color: #b5a78e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 14px 4px;
+}
+
+.ad-image-wrap {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #ede7dc;
+  position: relative;
+}
+
+.ad-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .4s;
+}
+
+.ad-caption {
+  padding: 10px 14px 4px;
+  font-family: 'Gaegu', cursive;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2b2b;
+  min-height: 32px;
+}
+
+.ad-next-btn {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 8px 14px 14px;
+  padding: 8px;
+  border: 2px solid #c9b99a;
+  border-radius: 20px;
+  background: none;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 14px;
+  color: #8a7e6e;
+  cursor: pointer;
+  transition: all .15s;
+  text-align: center;
+}
+.ad-next-btn:hover { border-color: #e8503a; color: #e8503a; background: #fff0ee; }
+
+/* widget cards */
+.widget-card {
+  background: #fff8f2;
+  border: 2px solid #d9cebb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0px #d9cebb;
+}
+
+.widget-title {
+  font-family: 'Gaegu', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #e2d9cc;
+}
+
+/* trending items */
+.trend-item {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0ebe3;
+  transition: background .12s;
+  cursor: default;
+}
+.trend-item:hover { background: #f5f0ea; }
+.trend-item:last-child { border-bottom: none; }
+
+.trend-tag {
+  font-family: 'Gaegu', cursive;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+.trend-count { font-size: 13px; color: #8a7e6e; margin-top: 1px; }
+
+/* who to follow */
+.wtf-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0ebe3;
+  transition: background .12s;
+}
+.wtf-item:hover { background: #f5f0ea; }
+.wtf-item:last-child { border-bottom: none; }
+
+.wtf-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Gaegu', cursive;
+  color: white; font-size: 17px; font-weight: 700;
+  flex-shrink: 0;
+}
+.wtf-info { flex: 1; overflow: hidden; }
+.wtf-name { font-family: 'Gaegu', cursive; font-weight: 700; font-size: 15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wtf-handle { font-size: 13px; color: #8a7e6e; }
+
+.wtf-follow-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 2px solid #2b2b2b;
+  background: #e8503a; color: white;
+  font-family: 'Gaegu', cursive; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #2b2b2b;
+  transition: all .12s;
+  white-space: nowrap;
+}
+.wtf-follow-btn:hover  { transform: translate(-1px,-1px); box-shadow: 3px 3px 0px #2b2b2b; }
+.wtf-follow-btn.done   { background: #ede7dc; color: #2b2b2b; border-color: #c9b99a; box-shadow: none; }
+
+@media (max-width: 1100px) { .right-panel { width: 280px; } }
+@media (max-width: 900px)  { .right-panel { display: none; } }
+@media (max-width: 680px)  { .sidebar { width: 72px; } .nav-label { display: none; } .sidebar-logo { font-size: 22px; } }

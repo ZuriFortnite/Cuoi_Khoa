@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tweeter lol — login</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<!-- left brand panel -->
+<div class="brand-panel">
+  <div class="brand-bird">🐤</div>
+  <div class="brand-logo">tweeter</div>
+  <div class="brand-tagline">say stuff to people on the internet, idk</div>
+  <div class="brand-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- right form panel -->
+<div class="form-panel">
+  <div class="card">
+
+    <div class="card-title" id="card-title">Welcome back!!</div>
+    <div class="card-sub" id="card-sub">log in to your account</div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('login')">log in</button>
+      <button class="tab" onclick="showTab('signup')">sign up</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form-wrap active" id="form-login">
+      <div class="err" id="login-err"></div>
+      <div class="field">
+        <label>username</label>
+        <input type="text" id="login-user" placeholder="your handle" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>password</label>
+        <input type="password" id="login-pass" placeholder="shhh..." autocomplete="current-password">
+      </div>
+      <button class="submit-btn" onclick="doLogin()">log in !!</button>
+      <div class="divider">no account? <span class="switch-link" onclick="showTab('signup')">sign up here</span></div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="form-wrap" id="form-signup">
+      <div class="err" id="signup-err"></div>
+      <div class="success" id="signup-ok">account created!! logging you in...</div>
+      <div class="field-row">
+        <div class="field">
+          <label>display name</label>
+          <input type="text" id="signup-name" placeholder="coolperson" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>username</label>
+          <input type="text" id="signup-user" placeholder="no @ needed" autocomplete="username">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>password</label>
+          <input type="password" id="signup-pass" placeholder="make it good" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label>confirm</label>
+          <input type="password" id="signup-pass2" placeholder="same again" autocomplete="new-password">
+        </div>
+      </div>
+      <button class="submit-btn" onclick="doSignup()">create account !!</button>
+      <div class="divider">already have one? <span class="switch-link" onclick="showTab('login')">log in</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>
