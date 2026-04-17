@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tweeter lol</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tweeter.css">
+<link rel="stylesheet" href="css/friends.css">
+<link rel="stylesheet" href="css/apifeed.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="sidebar-logo">tweeter 🐤</div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" id="nav-home"    onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-btn" id="nav-explore"  onclick="switchTab('explore')">
+        <span class="nav-icon">🔍</span><span class="nav-label">Explore</span>
+      </button>
+      <button class="nav-btn" id="nav-live"     onclick="switchTab('live')"><span class="nav-icon">🌍</span><span class="nav-label">Live <span class="live-badge"></span></span></button>
+      <button class="nav-btn" id="nav-friends"  onclick="switchTab('friends')">
+        <span class="nav-icon">👥</span><span class="nav-label">Friends</span>
+      </button>
+    </nav>
+
+    <!-- user card at bottom of sidebar -->
+    <div class="sidebar-user-card">
+      <div class="me-avatar" id="me-avatar"></div>
+      <div class="sidebar-user-info">
+        <div class="me-name"   id="me-name"></div>
+        <div class="me-handle" id="me-handle"></div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()" title="log out">↩</button>
+    </div>
+  </div>
+
+  <!-- ── CENTER FEED ── -->
+  <div class="page">
+
+    <div class="header">
+      <div class="header-title" id="header-title">Home</div>
+    </div>
+
+    <!-- compose -->
+    <div class="tweetbox" id="compose-box">
+      <div class="tweetbox-top">
+        <div class="tweetbox-avatar" id="compose-avatar"></div>
+        <textarea id="writething" placeholder="wsp guys" maxlength="280" oninput="updateCount()"></textarea>
+      </div>
+      <div class="tweetbox-footer">
+        <span class="char-count" id="charcount">280</span>
+        <button onclick="postIt()">Post!!</button>
+      </div>
+    </div>
+
+    <!-- explore search -->
+    <div class="explore-search" id="explore-box" style="display:none">
+      <input type="text" id="searchinput" placeholder="search tweets..." oninput="filterTweets()">
+    </div>
+
+    <div id="feed"></div>
+  </div>
+
+  <!-- ── RIGHT PANEL (ads + widgets) ── -->
+  <div class="right-panel">
+
+    <!-- ad card -->
+    <div class="ad-card">
+      <div class="ad-label">sponsored</div>
+      <div class="ad-image-wrap">
+        <img id="ad-img" src="" alt="ad" />
+      </div>
+      <div class="ad-caption" id="ad-caption"></div>
+      <button class="ad-next-btn" onclick="nextAd()">next ad →</button>
+    </div>
+
+    <!-- trending widget -->
+    <div class="widget-card" id="trending-widget">
+      <div class="widget-title">🔥 trending</div>
+      <div id="trending-list"></div>
+    </div>
+
+    <!-- who to follow widget -->
+    <div class="widget-card" id="wtf-widget">
+      <div class="widget-title">👀 who to follow</div>
+      <div id="wtf-list"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="js/tweeter.js"></script>
+<script src="js/friends.js"></script>
+<script src="js/apifeed.js"></script>
+<script src="js/rightpanel.js"></script>
+</body>
+</html>
